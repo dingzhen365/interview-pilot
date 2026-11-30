@@ -1,0 +1,6 @@
+import type { Dimension } from '../types'
+export default function RadarChart({dimensions}:{dimensions:Dimension[]}){
+ const n=dimensions.length,center=120,r=82
+ const point=(i:number,v:number)=>{const a=-Math.PI/2+i*2*Math.PI/n;return `${center+Math.cos(a)*r*v},${center+Math.sin(a)*r*v}`}
+ return <div className="flex flex-col md:flex-row items-center gap-8"><svg viewBox="0 0 240 240" className="w-56 h-56 shrink-0" aria-label="Score radar chart" role="img">{[.25,.5,.75,1].map(scale=><polygon key={scale} points={dimensions.map((_,i)=>point(i,scale)).join(' ')} fill="none" stroke="#dae7da" strokeWidth="1"/>)}{dimensions.map((_,i)=><line key={i} x1="120" y1="120" x2={point(i,1).split(',')[0]} y2={point(i,1).split(',')[1]} stroke="#dae7da"/>)}<polygon points={dimensions.map((d,i)=>point(i,d.score/10)).join(' ')} fill="#a8db72" fillOpacity=".55" stroke="#16704c" strokeWidth="2"/>{dimensions.map((d,i)=><circle key={i} cx={point(i,d.score/10).split(',')[0]} cy={point(i,d.score/10).split(',')[1]} r="4" fill="#16704c"/>)}</svg><div className="w-full space-y-4">{dimensions.map(d=><div key={d.name}><div className="flex justify-between text-sm font-bold"><span>{d.name}</span><span>{d.score}/10</span></div><div className="h-2 mt-2 rounded-full bg-[#edf2ea]"><div className="h-2 rounded-full bg-green" style={{width:`${d.score*10}%`}}/></div></div>)}</div></div>
+}

@@ -1,0 +1,11 @@
+export type Family = 'engineering'|'data'|'product'|'design'|'general'
+export type Job = { id:string; title:string; company:string; location:string; type:string; salary?:string; tags:string[]; description:string; url?:string; family:Family; sample?:boolean }
+export type Round = { question:string; answer:string }
+export type Dimension = { name:string; score:number }
+export type RoundAnalysis = Round & { referenceAnswer:string; score:number; comment:string }
+export type InterviewReport = { id:string; kind:'interview'; jobTitle:string; createdAt:string; mode:'Demo Mode'|'AI Mode'; overallScore:number; dimensions:Dimension[]; roundAnalysis:RoundAnalysis[]; strengths:string[]; weaknesses:string[]; suggestions:string[]; fallback?:string }
+export type TestQuestion = { id:string; type:'mcq'|'short'; prompt:string; options?:string[]; correctAnswer:string; explanation:string; keywords:string[] }
+export type TestAnalysis = { question:string; answer:string; correctAnswer:string; explanation:string; score:number; maxScore:number }
+export type TestReport = { id:string; kind:'test'; jobTitle:string; createdAt:string; mode:'Demo Mode'|'AI Mode'; overallScore:number; analysis:TestAnalysis[]; strengths:string[]; weaknesses:string[]; fallback?:string }
+export type Report = InterviewReport | TestReport
+export type Settings = { baseURL:string; apiKey:string; model:string }

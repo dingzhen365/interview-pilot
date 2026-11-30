@@ -1,0 +1,11 @@
+import { useState } from 'react'
+import { Download,Trash2 } from 'lucide-react'
+import type { Report } from '../types'
+import { deleteReport,getReports } from '../lib/storage'
+import { exportReport } from '../lib/exportReport'
+export default function Reports({reports,navigate}:{reports:Report[];navigate:(path:string)=>void}){
+ const [items,setItems]=useState(reports),[filter,setFilter]=useState<'all'|'interview'|'test'>('all')
+ const visible=items.filter(r=>filter==='all'||r.kind===filter).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt))
+ const remove=(id:string)=>{if(window.confirm('Delete this report from this browser?')){deleteReport(id);setItems(getReports())}}
+ return <div className="shell page"><span className="eyebrow">Your progress</span><h1 className="section-title mt-2">My Reports</h1><p className="muted mt-3">Your practice history is saved in this browser.</p><span className="badge mt-4">Demo Mode</span><div className="flex gap-2 mt-7">{([['all','All'],['interview','Interviews'],['test','Tests']] as const).map(([value,label])=><button key={value} className={`chip ${filter===value?'chip-active':''}`} onClick={()=>setFilter(value)}>{label}</button>)}</div>{visible.length?<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">{visible.map(r=><article key={r.id} className="card p-6"><button className="text-left w-full" onClick={()=>navigate('/report/'+r.id)}><span className="eyebrow">{r.kind==='interview'?'Mock interview':'Written test'}</span><h2 className="text-xl font-extrabold mt-2">{r.jobTitle}</h2><p className="muted text-sm mt-2">{new Date(r.createdAt).toLocaleDateString()} · {r.mode}</p><div className="text-3xl font-extrabold text-green mt-6">{r.overallScore}<span className="text-sm muted"> / 100</span></div></button><div className="flex gap-2 border-t mt-4 pt-4"><button className="btn btn-outline text-xs" onClick={()=>exportReport(r)}><Download size={14}/>JSON</button><button className="btn btn-outline text-xs" onClick={()=>remove(r.id)}><Trash2 size={14}/>Delete</button></div></article>)}</div>:<div className="empty-state mt-8"><h2 className="font-extrabold">No reports here yet</h2><p className="muted mt-2">Complete an interview or test to see a report.</p><button className="btn btn-primary mt-5" onClick={()=>navigate('/jobs')}>Browse jobs</button></div>}</div>
+}
