@@ -20,7 +20,7 @@ The app uses React, TypeScript, Vite, Tailwind CSS, and lucide-react. Demo Mode 
 
 ## Challenges I ran into
 
-Demo Mode gives explainable practice but cannot verify deep technical correctness like a human interviewer. Browser restrictions can block Remotive, job-page URL imports, voice input, or AI requests. The app shows six samples when Remotive fails. Pasting a description is the reliable import path. Voice needs the Web Speech API, usually Chrome or Edge. AI Mode needs a user key and a provider allowing browser requests; failed calls show a notice and fall back to Demo Mode content.
+Demo Mode gives explainable practice but cannot verify deep technical correctness like a human interviewer. Browser restrictions can block Remotive, job-page URL imports, voice input, or AI requests. The app shows six samples when Remotive fails. Pasting a description is the reliable import path. Voice needs the Web Speech API, usually Chrome or Edge on desktop; Safari and iPhone do not support it, and typed answers work the same. When voice fails, the app shows what went wrong instead of failing silently. AI Mode needs a user key and a provider allowing browser requests; failed calls show a notice and fall back to Demo Mode content.
 
 ## Accomplishments
 

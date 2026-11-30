@@ -69,7 +69,7 @@ The build runs `tsc -b` and Vite. Smoke covers seven groups: mock interview, rub
 
 - Demo Mode is scripted, not a real model. Its curated questions, answer-signal follow-ups, and keyword/structure rubric cannot assess deep technical correctness like a human interviewer.
 - Live jobs depend on the Remotive API. If the feed fails, six built-in sample jobs appear with a banner.
-- Voice input needs the Web Speech API, typically in Chrome or Edge. Other browsers can use typed answers.
+- Voice input needs the Web Speech API, typically in Chrome or Edge on desktop. Safari and iPhone do not support it; typed answers work the same. When voice fails, the app shows what went wrong instead of failing silently.
 - Job sites often block browser fetching from a URL. Pasting the description is the reliable import path.
 - AI Mode needs your own key and a provider that permits browser requests. If a model call fails, the app shows a fallback notice and uses Demo Mode content or scoring.
 
